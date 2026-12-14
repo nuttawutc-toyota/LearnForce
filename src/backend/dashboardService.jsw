@@ -1,0 +1,52 @@
+
+import wixData from 'wix-data';
+
+// ฟังก์ชันกลาง — ใช้ซ้ำได้ทุก collection
+async function fetchAll(collectionId, queryBuilder = q => q, options = {}) {
+  let allItems = [];
+  let skip = 0;
+  const limit = 1000;
+
+  while (true) {
+    const result = await queryBuilder(
+      wixData.query(collectionId).limit(limit).skip(skip)
+    ).find(options);
+
+    // ✅ เช็ค items ที่ได้จริงๆ ก่อน
+    if (!result.items || result.items.length === 0) break;
+
+    allItems = allItems.concat(result.items);
+    skip += limit;
+
+    // ✅ เช็คทั้งสองเงื่อนไข
+    if (allItems.length >= result.totalCount || result.items.length < limit) break;
+  }
+
+  return allItems;
+}
+
+// Members — ต้องการ suppressAuth
+export async function getAllMembers() {
+  return fetchAll('Members/PrivateMembersData', q => q, { suppressAuth: true });
+}
+
+// คอลเลคชันอื่นๆ ที่เคยติด limit
+export async function getAllEvaluations() {
+  return fetchAll('12c2bigibg5brdq2ewb8a7a3a6r');
+}
+
+export async function getAllMemberDetails() {
+  return fetchAll('MemberDetail');
+}
+
+export async function getAllCourseLessons() {
+  return fetchAll('42c6b0ada5bt1e3esf', q => q.ascending('title_fld'));
+}
+
+export async function getAllLessons() {
+  return fetchAll('o3ceb7ae2i5c');
+}
+
+export async function getAllMandatoryMap() {
+  return fetchAll('CourseDepartmentMap');
+}

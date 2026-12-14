@@ -1,0 +1,9 @@
+import { members } from 'wix-members-backend';
+
+export async function syncProfilePhoto(memberId, photoUrl) {
+  return await members.updateMember(memberId, {
+    profile: {
+      photo: photoUrl
+    }
+  });
+}

@@ -1,0 +1,17 @@
+//LearnForce ออกรายงาน
+import { fetch } from 'wix-fetch';
+
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwB1Z5hMkpsJhxOxpqwIfe9DI1yBGLKW--PVEG4iHhmBCt-YCZaHAHuvj_w_8zFD_oX/exec';
+
+export async function generateCourseReport(reportInfo, students) {
+  const response = await fetch(APPS_SCRIPT_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ reportInfo, students })
+  });
+
+  const url = await response.text();
+
+  if (url.startsWith('ERROR:')) throw new Error(url);
+  return url; // ได้แค่ URL string เลย
+}

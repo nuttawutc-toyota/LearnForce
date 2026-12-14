@@ -1,0 +1,13 @@
+//LearnForce ดูตัวอย่างเกียรติบัตร
+import { fetch } from 'wix-fetch';
+
+export function getPdfUrl(idGoogleSlide) {
+    return fetch("https://script.google.com/macros/s/AKfycbzOPWza_ShRs9OaIMie5oBOnMmqff51SnlHoe8tOX-DH0AC8yhGaXs9fyzPAQ1kSpB30g/exec", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ idGoogleSlide })
+    })
+    .then(res => res.json())
+    .catch(err => ({ success: false, error: err.message }));
+}
+

@@ -1,0 +1,14 @@
+
+
+// LearnForce ออกเกียรติบัตร
+import { fetch } from 'wix-fetch';
+
+export function generatePDF(name, lessonName, trainerName, signatureId, certificatetemplate) {
+    return fetch("https://script.google.com/macros/s/AKfycbxBAUMeQxQzPTYTJ_0YmwlQor1xsMO1fEuYv_Oh5w8WMDDIjfsIWm3TSuDj4dpjB-ka/exec", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, lessonName, trainerName, signatureId, certificatetemplate })
+    })
+    .then(res => res.json())
+    .catch(err => ({ success: false, error: err.message }));
+}

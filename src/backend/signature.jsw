@@ -1,0 +1,18 @@
+
+import { fetch } from 'wix-fetch';
+
+export async function uploadSignature(base64, fileName) {
+  const res = await fetch("https://script.google.com/macros/s/AKfycbyTlK7kMw6vkCc7s1Q3Z1FiJuJW-tfSm1iutGekH30azqL5yRu-QpQP6ts16mte4O1Evw/exec", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      type: "signature",
+      image: base64,
+      fileName: fileName
+    })
+  });
+
+  return res.json();
+}

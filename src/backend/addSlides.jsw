@@ -1,0 +1,17 @@
+//LearnForce อัพโหลดเทมเพลตเกียรติบัตร
+import { fetch } from 'wix-fetch';
+
+export async function addGoogleSlides(slidesUrl, templateName) {
+  const response = await fetch("https://script.google.com/macros/s/AKfycbxeYOhCXAKn7PPy4UJ_GympH-6s6Z3bxpRtNEGI4F8Ogxk8KZSY_Tg8rtORbVxT6Llg/exec", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      slidesUrl,
+      templateName
+    })
+  });
+
+  return response.json();
+}
